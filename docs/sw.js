@@ -1,6 +1,6 @@
 // The scope prefix prevents accidentally clearing caches for other GitHub Pages apps.
 const prefix = 'imh:' + self.registration.scope + ':';
-const cacheName = prefix + '1.0.1';
+const cacheName = prefix + '1.1.0';
 const urls = [
   './', './index.html', './style.css', './app.js', './syllabus.js', './progress.js',
   './manifest.webmanifest', './heart.webp', './icons/mark.svg', './icons/symbols.svg',

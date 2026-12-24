@@ -130,6 +130,10 @@ for (const s of specialties) {
 }
 for (const item of revision) $('revision').append(makeCard(item));
 
+// Derive the visible total and the accessible progress range from the same syllabus.
+for (const label of document.querySelectorAll('[data-lecture-count]')) label.textContent = TOTAL;
+$('totalTrack').setAttribute('aria-valuemax', TOTAL);
+
 function refresh() {
   const { completed, remaining, percent } = stats(state.done);
   $('totalDone').textContent = $('dockDone').textContent = completed;

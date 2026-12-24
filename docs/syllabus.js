@@ -37,7 +37,9 @@ export const specialties = [
         id: 'ahmed', name: 'د. أحمد لعيبي',
         lectures: [
           ['renal-systemic', 'تأثّر الكلى بالأمراض الجهازية', 'Renal involvement in systemic diseases'],
-          ['renal-drugs', 'أمراض الكلى الناجمة عن الأدوية', 'Drug-induced renal diseases']
+          ['renal-drugs', 'أمراض الكلى الناجمة عن الأدوية', 'Drug-induced renal diseases'],
+          ['renal-aki', 'إصابة الكلى الحادّة', 'Acute kidney injury (AKI)', 'الإصابة الكلوية الحادة أذية الكلى الحادة الفشل الكلوي الحاد'],
+          ['renal-krt', 'العلاج البديل لوظائف الكلى', 'Kidney replacement therapy (KRT)', 'العلاج الكلوي التعويضي العلاج بالإحلال الكلوي العلاج البديل للكلى']
         ]
       }
     ]
