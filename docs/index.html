@@ -1,0 +1,217 @@
+<!doctype html>
+<html dir="rtl" lang="ar-IQ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Internal Medicine Hub | الباطنية</title>
+  <meta name="description" content="تتبّع إنجاز 33 محاضرة في الأعصاب والكلى وأمراض الدم لامتحان نصف السنة للمرحلة الخامسة وراجعها بخطوات واضحة.">
+  <meta name="author" content="Zain Basim">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="الباطنية">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta property="og:title" content="Internal Medicine Hub | الباطنية">
+  <meta property="og:description" content="محاضرات المرحلة الخامسة ومراجعة امتحان نصف السنة · Developed by Zain Basim">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./icons/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preload" href="./fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('internal-medicine-hub.theme.v1'); } catch {}
+      if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('[name="theme-color"]').content = theme === 'dark' ? '#10222b' : '#ffffff';
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lectures">انتقل إلى قائمة المحاضرات</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="./icons/mark.svg" width="52" height="52" alt="">
+        <div><strong>الباطنية</strong><span lang="en" dir="ltr">Internal Medicine Hub</span></div>
+      </div>
+      <div class="credit" dir="ltr" lang="en">Developed by <strong>Zain Basim</strong></div>
+      <div class="top-actions">
+        <button class="circle" id="about" aria-label="عن التطبيق وإدارة التقدّم" aria-haspopup="dialog" title="عن التطبيق وإدارة التقدّم">
+          <svg aria-hidden="true"><use href="./icons/symbols.svg#info"/></svg>
+        </button>
+        <button class="circle" id="theme" aria-label="الوضع الداكن" aria-pressed="false">
+          <svg class="night" aria-hidden="true"><use href="./icons/symbols.svg#moon"/></svg>
+          <svg class="day" aria-hidden="true"><use href="./icons/symbols.svg#sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript>فعّل جافاسكربت في المتصفّح لعرض المحاضرات وحفظ تقدّمك.</noscript>
+    <div id="warning" role="alert" hidden></div>
+    <section class="hero" aria-labelledby="title">
+      <div class="art" aria-hidden="true">
+        <svg class="blueprint" viewBox="0 0 560 260" fill="none">
+          <defs>
+            <pattern id="field" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r=".95" fill="#a4f4df" opacity=".36"/>
+            </pattern>
+            <linearGradient id="signal">
+              <stop stop-color="#91ffe5" stop-opacity=".2"/><stop offset=".25" stop-color="#86fbe0"/>
+              <stop offset=".7" stop-color="#91ffe5"/><stop offset="1" stop-color="#91ffe5" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 0h560v260H0z" fill="url(#field)"/>
+          <g stroke="#96ffe6" stroke-width=".85">
+            <circle cx="211" cy="130" r="155" opacity=".16"/>
+            <circle cx="211" cy="130" r="119" opacity=".42" stroke-dasharray="2 5"/>
+            <circle cx="211" cy="130" r="108" opacity=".25"/>
+            <circle cx="211" cy="130" r="138" opacity=".26"/>
+            <path d="M211 0v260M72 130h278 M85 57l251 146M94 216l234-172" opacity=".15"/>
+            <path d="M298 80l30-30h49M140 75 109 44H52m218 155 21 17h36" opacity=".66"/>
+          </g>
+          <g fill="#a0ffe7"><circle cx="52" cy="44" r="3"/><circle cx="377" cy="50" r="3"/><circle cx="327" cy="216" r="3"/></g>
+          <g stroke="#a0ffe7" stroke-width="2" stroke-linecap="round" opacity=".75">
+            <path d="M50 181h12m-6-6v12M123 22h9m-4.5-4.5v9M341 84h11m-5.5-5.5v11M93 206h6m-3-3v6M397 177h14m-7-7v14"/>
+          </g>
+          <path d="M-5 136H34l6-7 7 9 10-39 10 64 9-27h21q8-19 17 0h39M274 136h20l11-13 10 13h23l9 14 16-67 14 96 14-43h19l6-9 7 9h136" stroke="url(#signal)" stroke-width="2.1" stroke-linejoin="round" opacity=".86"/>
+        </svg>
+        <img src="./heart.webp" alt="" width="620" height="620" fetchpriority="high">
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="./icons/symbols.svg#book"/></svg>المرحلة الخامسة <i></i> <span><span class="exam-word">امتحان </span>نصف السنة</span></p>
+        <h1 id="title">محاضرات الباطنية</h1>
+      </div>
+      <div class="hero-progress">
+        <div class="readout">
+          <div class="number-label"><bdi class="numbers" dir="ltr"><b id="totalDone">0</b><span>/</span>33</bdi> محاضرة مكتملة</div>
+          <bdi dir="ltr" id="totalPct">0%</bdi>
+        </div>
+        <div class="track main-track" id="totalTrack" role="progressbar" aria-label="إنجاز المحاضرات" aria-valuenow="0" aria-valuemin="0" aria-valuemax="33">
+          <i></i><em></em><em></em><em></em>
+        </div>
+      </div>
+    </section>
+
+    <nav id="subjects" aria-label="فلترة المحاضرات حسب الاختصاص"></nav>
+    <section id="lectures" aria-label="قائمة المحاضرات" tabindex="-1">
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg aria-hidden="true"><use href="./icons/symbols.svg#search"/></svg>
+          <input id="search" type="search" inputmode="search" autocomplete="off" dir="rtl" spellcheck="false"
+            aria-label="البحث عن محاضرة أو تدريسي" placeholder="ابحث عن محاضرة أو تدريسي…">
+          <button id="clearQuery" class="clear" aria-label="مسح البحث" hidden><svg aria-hidden="true"><use href="./icons/symbols.svg#x"/></svg></button>
+        </div>
+        <div id="statuses" role="group" aria-label="فلترة المحاضرات حسب الإنجاز">
+          <button data-filter="all" aria-pressed="true">الكل</button>
+          <button data-filter="todo" aria-pressed="false"><svg aria-hidden="true"><use href="./icons/symbols.svg#clock"/></svg>المتبقية</button>
+          <button data-filter="done" aria-pressed="false"><svg aria-hidden="true"><use href="./icons/symbols.svg#done"/></svg>المكتملة</button>
+        </div>
+      </div>
+      <div id="filterLine" hidden><span id="summary"></span><button id="clearFilters">عرض الكل</button></div>
+      <div id="announcer" class="sr" role="status" aria-atomic="true"></div>
+      <div id="groups"></div>
+      <div id="empty" hidden>
+        <svg aria-hidden="true"><use href="./icons/symbols.svg#search"/></svg>
+        <h2></h2><p></p><button class="primary" id="showAll">عرض كل المحاضرات</button>
+      </div>
+    </section>
+    <footer>
+      <p id="storageNote"><svg aria-hidden="true"><use href="./icons/symbols.svg#lock"/></svg><span>ينحفظ تقدّمك على هذا المتصفح فقط.</span></p>
+      <button id="manage"><svg aria-hidden="true"><use href="./icons/symbols.svg#tune"/></svg>إدارة التقدّم</button>
+    </footer>
+  </main>
+
+  <aside class="dock" aria-label="ملخص الإنجاز">
+    <div class="wrap dock-inner">
+      <div class="donut" aria-label="نسبة الإنجاز">
+        <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="23"/><circle id="arc" cx="27" cy="27" r="23" pathLength="100"/></svg>
+        <bdi id="dockPct" dir="ltr">0%</bdi>
+      </div>
+      <div class="dock-stat"><strong id="dockDone">0</strong><span>مكتملة</span></div>
+      <div class="dock-stat"><strong id="dockTodo">33</strong><span>متبقية</span></div>
+      <button class="primary" id="review" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="./icons/symbols.svg#clipboard"/></svg>المراجعة النهائية
+        <bdi dir="ltr" id="dockRev" hidden></bdi>
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" hidden>
+    <svg aria-hidden="true"><use href="./icons/symbols.svg#done"/></svg>
+    <span id="toastText" role="status"></span><button id="undo">تراجع</button>
+  </div>
+  <div id="fx" aria-hidden="true"></div>
+
+  <dialog id="aboutPanel" aria-labelledby="aboutTitle">
+    <div class="panel-head">
+      <h2 id="aboutTitle">عن التطبيق</h2><button class="close circle" aria-label="إغلاق"><svg aria-hidden="true"><use href="./icons/symbols.svg#x"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <div class="identity">
+        <img src="./icons/mark.svg" width="56" height="56" alt="">
+        <strong dir="ltr" lang="en">Internal Medicine Hub | <span lang="ar">الباطنية</span></strong>
+        <span lang="en" dir="ltr">Developed by <b>Zain Basim</b></span>
+      </div>
+      <p>تابع محاضرات المرحلة الخامسة لامتحان نصف السنة. اضغط على بطاقة الاختصاص لتصفية القائمة، وعلى المحاضرة لتأشيرها أو إلغاء إنجازها.</p>
+      <h3>أوسمة الإنجاز</h3>
+      <div id="badges"></div>
+      <h3>إدارة التقدّم</h3>
+      <p id="storeExplain">يُحفظ تقدّمك محلياً في هذا المتصفّح. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفّح، ثم استوردها في الجهاز الجديد.</p>
+      <div class="manage-row">
+        <button id="export"><svg aria-hidden="true"><use href="./icons/symbols.svg#download"/></svg>تصدير التقدّم</button>
+        <button id="import"><svg aria-hidden="true"><use href="./icons/symbols.svg#upload"/></svg>استيراد التقدّم</button>
+        <input type="file" id="file" accept="application/json,.json" hidden>
+      </div>
+      <p id="fileMessage" role="status" hidden></p>
+      <button id="reset" class="danger-text"><svg aria-hidden="true"><use href="./icons/symbols.svg#refresh"/></svg>تصفير التقدّم</button>
+      <details>
+        <summary>إضافة إلى الشاشة الرئيسية</summary>
+        <p>على آيفون، افتح الموقع في سفاري، ثم اختر «مشاركة» و«إضافة إلى الشاشة الرئيسية». على أندرويد، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قائمة المتصفّح.</p>
+        <p id="offlineStatus"></p>
+      </details>
+    </div>
+  </dialog>
+
+  <dialog id="reviewPanel" aria-labelledby="reviewTitle">
+    <div class="panel-head">
+      <h2 id="reviewTitle">المراجعة النهائية</h2><button class="close circle" aria-label="إغلاق"><svg aria-hidden="true"><use href="./icons/symbols.svg#x"/></svg></button>
+    </div>
+    <div class="panel-body">
+      <p>قائمة اختيارية تتابع بيها حلّ الأسئلة من مصادرك. إنجازها منفصل عن نسبة المحاضرات.</p>
+      <div class="rev-summary">مهام المراجعة <bdi id="revCount" dir="ltr"></bdi></div>
+      <div class="track" id="revTrack"><i></i></div>
+      <div id="revision"></div>
+      <div id="revFeedback" hidden><span role="status"></span><button>تراجع</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="confirmPanel" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="panel-body">
+      <h2 id="confirmTitle"></h2>
+      <p id="confirmText"></p>
+      <div class="manage-row">
+        <button class="close" autofocus>إلغاء</button><button id="confirm"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="finished" aria-labelledby="congrats">
+    <div class="panel-body">
+      <div class="cup"><svg aria-hidden="true"><use href="./icons/symbols.svg#award"/></svg></div>
+      <bdi class="hundred" dir="ltr">100%</bdi>
+      <h2 id="congrats">عاشت إيدك، خلّصت الباطنية!</h2>
+      <p>كمّلت المحاضرات الـ33 كلها. خذ لك استراحة، وبعدين تگدر تراجع الأسئلة والأخطاء على راحتك.</p>
+      <button class="primary" id="finishReview">افتح المراجعة النهائية</button>
+      <button class="close link">العودة للمحاضرات</button>
+      <button id="undoLast" class="link">تراجع عن آخر محاضرة</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "internal-medicine-hub",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Bilingual fifth-year internal medicine checklist",
+  "author": "Zain Basim",
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "engines": { "node": ">=20" }
+}
